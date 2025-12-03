@@ -61,4 +61,22 @@ Maximum Performance | ASYNC | Possible loss (default)
 <img width="1105" height="800" alt="image" src="https://github.com/user-attachments/assets/c5908e47-b5ea-44e3-bbc8-e8439a56b813" />
 
 
+## 🧩 Data Guard Protection Modes (Data Loss Policy)
+
+| Mode                  | Sync | Data Loss |
+|----------------------|------|-----------|
+| **Maximum Protection**   | SYNC | Zero |
+| **Maximum Availability** | SYNC | Zero (if standby reachable) |
+| **Maximum Performance**  | ASYNC | Possible loss (default) |
+
+---
+
+## ➕ Physical Standby vs Logical Standby
+
+| Feature | Physical Standby | Logical Standby |
+|---------|------------------|-----------------|
+| Type | Block copy | SQL apply |
+| Open Read/Write | ❌ | ✔ |
+| Compatible with all data types | ✔ | ❌ |
+| Best for DR | ✔ | ❌ |
 
