@@ -3,7 +3,7 @@
 Oracle Data Guard provides high availability, data protection and disaster recovery for Oracle databases by maintaining one or more standby databases (physical or logical) that receive and apply redo from the primary. 
 
 
-> Typical objects:
+##  Typical objects:
 
 * Primary — the production DB.
 * Physical Standby — exact block-for-block copy; applies redo.
@@ -23,7 +23,7 @@ A snapshot standby database is a fully update-able standby database that is crea
 It provides an exact replica of a production database for development and testing purposes, while maintaining data protection all the times.
 
 # Physical Standby vs Logical Standby 
-<html>
+<pre><html>
 <body>
 <!--StartFragment--><html><head></head><body>
 Feature | Physical | Logical
@@ -35,14 +35,14 @@ Best for DR | ✔ | ❌
 
 </body></html><!--EndFragment-->
 </body>
-</html>
+</html></pre>
 
-#  Protection Modes (choose based on RPO/RTO)
+#  Protection Modes 
 
 * Maximum Protection — zero data loss, primary waits for redo to be written to at least one standby (can affect primary if standby unreachable).
 * Maximum Availability — like max protection but primary doesn't hang if standby temporarily unreachable (prefers sync but can switch to async).
 * Maximum Performance — default, redo sent asynchronously (best performance, some data loss possible).
-<html>
+<pre><html>
 <body>
 <!--StartFragment--><html><head></head><body>
 Mode | Sync | Loss
@@ -53,7 +53,7 @@ Maximum Performance | ASYNC | Possible loss (default)
 
 </body></html><!--EndFragment-->
 </body>
-</html>
+</html></pre>
 
 
 # Data guard Architecture 
