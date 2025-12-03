@@ -23,60 +23,42 @@ A snapshot standby database is a fully update-able standby database that is crea
 It provides an exact replica of a production database for development and testing purposes, while maintaining data protection all the times.
 
 # Physical Standby vs Logical Standby 
-<pre><html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Feature | Physical | Logical
--- | -- | --
-Type | Block copy | SQL apply
-Open Read/Write | ❌ | ✔
-Compatible with all data types | ✔ | ❌
-Best for DR | ✔ | ❌
-
-</body></html><!--EndFragment-->
-</body>
-</html></pre>
-
-#  Protection Modes 
-
-* Maximum Protection — zero data loss, primary waits for redo to be written to at least one standby (can affect primary if standby unreachable).
-* Maximum Availability — like max protection but primary doesn't hang if standby temporarily unreachable (prefers sync but can switch to async).
-* Maximum Performance — default, redo sent asynchronously (best performance, some data loss possible).
-<pre><html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Mode | Sync | Loss
--- | -- | --
-Maximum Protection | SYNC | Zero
-Maximum Availability | SYNC | Zero (if standby reachable)
-Maximum Performance | ASYNC | Possible loss (default)
-
-</body></html><!--EndFragment-->
-</body>
-</html></pre>
-
-
-# Data guard Architecture 
-
-<img width="1105" height="800" alt="image" src="https://github.com/user-attachments/assets/c5908e47-b5ea-44e3-bbc8-e8439a56b813" />
-
-
-## 🧩 Data Guard Protection Modes (Data Loss Policy)
-
-| Mode                  | Sync | Data Loss |
-|----------------------|------|-----------|
-| **Maximum Protection**   | SYNC | Zero |
-| **Maximum Availability** | SYNC | Zero (if standby reachable) |
-| **Maximum Performance**  | ASYNC | Possible loss (default) |
-
----
-
-## ➕ Physical Standby vs Logical Standby
-
 | Feature | Physical Standby | Logical Standby |
 |---------|------------------|-----------------|
 | Type | Block copy | SQL apply |
 | Open Read/Write | ❌ | ✔ |
 | Compatible with all data types | ✔ | ❌ |
 | Best for DR | ✔ | ❌ |
+
+
+#  Protection Modes 
+
+* Maximum Protection — zero data loss, primary waits for redo to be written to at least one standby (can affect primary if standby unreachable).
+* Maximum Availability — like max protection but primary doesn't hang if standby temporarily unreachable (prefers sync but can switch to async).
+* Maximum Performance — default, redo sent asynchronously (best performance, some data loss possible).
+| Mode                  | Sync | Data Loss |
+|----------------------|------|-----------|
+| **Maximum Protection**   | SYNC | Zero |
+| **Maximum Availability** | SYNC | Zero (if standby reachable) |
+| **Maximum Performance**  | ASYNC | Possible loss (default) |
+
+# Data guard Architecture 
+
+<img width="1105" height="800" alt="image" src="https://github.com/user-attachments/assets/c5908e47-b5ea-44e3-bbc8-e8439a56b813" />
+
+
+# How to configure Dataguard
+
+
+
+
+
+
+
+
+
+
+
+
+
 
