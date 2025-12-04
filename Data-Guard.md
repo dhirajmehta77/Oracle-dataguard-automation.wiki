@@ -36,7 +36,7 @@ It provides an exact replica of a production database for development and testin
 * Maximum Protection — zero data loss, primary waits for redo to be written to at least one standby (can affect primary if standby unreachable).
 * Maximum Availability — like max protection but primary doesn't hang if standby temporarily unreachable (prefers sync but can switch to async).
 * Maximum Performance — default, redo sent asynchronously (best performance, some data loss possible).
-| Mode                  | Sync | Data Loss |
+| Mode                 | Sync | Data Loss |
 |----------------------|------|-----------|
 | **Maximum Protection**   | SYNC | Zero |
 | **Maximum Availability** | SYNC | Zero (if standby reachable) |
@@ -47,7 +47,30 @@ It provides an exact replica of a production database for development and testin
 <img width="1105" height="800" alt="image" src="https://github.com/user-attachments/assets/c5908e47-b5ea-44e3-bbc8-e8439a56b813" />
 
 
-# How to configure Dataguard
+# How to configure Dataguard 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
