@@ -217,6 +217,11 @@ STATUS	     INSTANCE_NAME    DATABASE_ROLE    PROTECTION_MODE
 ------------ ---------------- ---------------- --------------------
 OPEN	     orcl	      PHYSICAL STANDBY MAXIMUM PERFORMANCE
 
+SQL> select name,open_mode,database_role from v$database;
+
+NAME	  OPEN_MODE	       DATABASE_ROLE
+--------- -------------------- ----------------
+ORCL	  READ ONLY WITH APPLY PHYSICAL STANDBY
 SQL></pre>
 
 > STANDBY
@@ -306,7 +311,11 @@ SQL> select status,instance_name,database_role,protection_mode from v$database,v
 STATUS	     INSTANCE_NAME    DATABASE_ROLE    PROTECTION_MODE
 ------------ ---------------- ---------------- --------------------
 OPEN	     orcls	      PRIMARY	       MAXIMUM PERFORMANCE
+SQL> select name,open_mode,database_role from v$database;
 
+NAME	  OPEN_MODE	       DATABASE_ROLE
+--------- -------------------- ----------------
+ORCL	  READ WRITE	       PRIMARY
 SQL></pre>
 
 
